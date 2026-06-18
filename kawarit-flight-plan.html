@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawarit Family Journey</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d1117;
+    --sky: #0f3460;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --green: #3ecf8e;
+    --mist: #f0f4f8;
+    --cloud: #ffffff;
+    --dim: #6b7a8d;
+    --line: #1e2a38;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--cloud);
+    min-height: 100vh;
+    padding: 2rem 1rem 5rem;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    line-height: 1.15;
+  }
+  .header .sub {
+    color: var(--dim);
+    font-size: 0.82rem;
+    margin-top: 0.4rem;
+  }
+  .booking-badge {
+    display: inline-block;
+    margin-top: 0.9rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* SUMMARY STRIP */
+  .summary {
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+  }
+  .sum-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 0.9rem 0.8rem;
+    text-align: center;
+  }
+  .sum-card .s-label { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+  .sum-card .s-val { font-size: 1.05rem; font-weight: 700; color: var(--cloud); margin-top: 0.2rem; }
+  .sum-card .s-sub { font-size: 0.65rem; color: var(--dim); margin-top: 0.1rem; }
+
+  /* TIMELINE */
+  .timeline {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 1.2rem;
+    top: 2rem;
+    bottom: 2rem;
+    width: 2px;
+    background: linear-gradient(to bottom,
+      var(--accent) 0%,
+      var(--gold) 30%,
+      #e94560aa 60%,
+      var(--gold) 80%,
+      var(--green) 100%);
+    opacity: 0.25;
+  }
+
+  .block {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .block-icon {
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+    margin-top: 0.8rem;
+  }
+  .icon-fly   { background: var(--accent); }
+  .icon-wait  { background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.35); }
+  .icon-long  { background: rgba(100,100,200,0.18); border: 1px solid rgba(150,150,255,0.3); }
+  .icon-dest  { background: var(--green); color: #0d1117; }
+
+  .card {
+    flex: 1;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.2rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.03);
+  }
+  .card.card-fly   { background: rgba(233,69,96,0.06); border-color: rgba(233,69,96,0.18); }
+  .card.card-wait  { background: rgba(245,166,35,0.06); border-color: rgba(245,166,35,0.2); }
+  .card.card-long  { background: rgba(120,120,255,0.06); border-color: rgba(150,150,255,0.2); }
+  .card.card-dest  { background: rgba(62,207,142,0.07); border-color: rgba(62,207,142,0.25); }
+
+  .card-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .tag-fly  { color: var(--accent); }
+  .tag-wait { color: var(--gold); }
+  .tag-long { color: #a0a0ff; }
+  .tag-dest { color: var(--green); }
+
+  .route {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cloud);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .route .arr { color: var(--dim); font-size: 0.75rem; font-weight: 400; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.2rem;
+  }
+  .info-row {
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+  .info-row span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--cloud);
+    font-weight: 500;
+    margin-top: 0.05rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+  }
+  .chip {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    color: var(--dim);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .chip.warn { background: rgba(245,166,35,0.12); color: var(--gold); border-color: rgba(245,166,35,0.3); }
+  .chip.danger { background: rgba(233,69,96,0.12); color: #f48c9c; border-color: rgba(233,69,96,0.3); }
+  .chip.info  { background: rgba(120,120,255,0.12); color: #b0b0ff; border-color: rgba(150,150,255,0.3); }
+  .chip.ok    { background: rgba(62,207,142,0.1); color: var(--green); border-color: rgba(62,207,142,0.25); }
+
+  /* Long wait box */
+  .wait-detail {
+    margin-top: 0.6rem;
+  }
+  .wait-detail .big-time {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a0a0ff;
+    line-height: 1;
+  }
+  .wait-detail .wt-label {
+    font-size: 0.72rem;
+    color: var(--dim);
+    margin-top: 0.15rem;
+  }
+  .wait-detail .wt-hint {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: #9090cc;
+    line-height: 1.5;
+  }
+
+  /* PASSENGERS */
+  .section {
+    max-width: 680px;
+    margin: 1.8rem auto 0;
+  }
+  .section-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 0.75rem;
+  }
+  .pax-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.55rem;
+  }
+  .pax-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+  }
+  .pax-name { font-size: 0.78rem; color: var(--cloud); font-weight: 600; }
+  .pax-meta { font-size: 0.65rem; color: var(--dim); margin-top: 0.15rem; }
+
+  /* BAGGAGE */
+  .bag-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+  .bag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.77rem;
+  }
+  .bag-row:last-child { border-bottom: none; }
+  .bag-label { color: var(--dim); }
+  .bag-val { color: var(--cloud); font-weight: 500; text-align: right; max-width: 60%; }
+
+  /* ALERTS */
+  .alerts { display: flex; flex-direction: column; gap: 0.6rem; }
+  .alert {
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.77rem;
+    line-height: 1.5;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .alert.red   { background: rgba(233,69,96,0.08); border: 1px solid rgba(233,69,96,0.22); color: #f4a0ad; }
+  .alert.amber { background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.22); color: #f0cc7a; }
+  .alert.blue  { background: rgba(120,120,255,0.08); border: 1px solid rgba(150,150,255,0.22); color: #b0b0ff; }
+  .alert .ai { flex-shrink: 0; }
+
+  @media (max-width: 480px) {
+    .summary { grid-template-columns: 1fr 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .timeline::before { left: 0.9rem; }
+    .block-icon { width: 2rem; height: 2rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="eyebrow">E-Itinerary · Trip.com · June 18–20, 2026</div>
+  <h1>Kawarit Family<br>Complete Route Plan</h1>
+  <div class="sub">Glasgow → Bodrum → Istanbul → Damascus</div>
+  <div class="booking-badge">Booking No. 1688899605027245 &nbsp;·&nbsp; PNR: GM2XD0</div>
+</div>
+
+<!-- SUMMARY STRIP -->
+<div class="summary">
+  <div class="sum-card">
+    <div class="s-label">Total Flights</div>
+    <div class="s-val">3</div>
+    <div class="s-sub">Across 2 bookings</div>
+  </div>
+  <div class="sum-card">
+    <div class="s-label">Total Journey</div>
+    <div class="s-val">~33h</div>
+    <div class="s-sub">Dep 15:35 Jun 18</div>
+  </div>
+  <div class="sum-card">
+    <div class="s-label">Passengers</div>
+    <div class="s-val">5</div>
+    <div class="s-sub">4 Adults · 1 Child</div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+
+  <!-- FLIGHT 1 -->
+  <div class="block">
+    <div class="block-icon icon-fly">✈</div>
+    <div class="card card-fly">
+      <div class="card-tag tag-fly">Flight 1 of 3</div>
+      <div class="route">Glasgow <span class="arr">→</span> Bodrum</div>
+      <div class="info-grid">
+        <div class="info-row">Departure<span>15:35 · June 18, 2026</span></div>
+        <div class="info-row">Arrival<span>22:05 · June 18, 2026</span></div>
+        <div class="info-row">From<span>Glasgow Airport (GLA)</span></div>
+        <div class="info-row">To<span>Milas–Bodrum Airport (BJV) — Terminal I</span></div>
+        <div class="info-row">Airline<span>Jet2.com</span></div>
+        <div class="info-row">Flight No.<span>LS3707</span></div>
+        <div class="info-row">Class<span>Economy</span></div>
+        <div class="info-row">Ref<span>36HBVC / 36HBT5 / 36HBT8</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip">Check-in closes 3hrs before</span>
+        <span class="chip warn">⚠ Collect bags on arrival</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODRUM TRANSFER -->
+  <div class="block">
+    <div class="block-icon icon-wait">⏱</div>
+    <div class="card card-wait">
+      <div class="card-tag tag-wait">Transfer · Bodrum Airport</div>
+      <div class="route">Terminal I <span class="arr">→</span> Terminal D</div>
+      <div class="info-grid">
+        <div class="info-row">Layover<span>2 hours 30 minutes</span></div>
+        <div class="info-row">Overnight<span>Yes — late night</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip danger">🧳 Baggage NOT checked through</span>
+        <span class="chip warn">Must re-check bags at Terminal D</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLIGHT 2 -->
+  <div class="block">
+    <div class="block-icon icon-fly">✈</div>
+    <div class="card card-fly">
+      <div class="card-tag tag-fly">Flight 2 of 3</div>
+      <div class="route">Bodrum <span class="arr">→</span> Istanbul</div>
+      <div class="info-grid">
+        <div class="info-row">Departure<span>00:35 · June 19, 2026</span></div>
+        <div class="info-row">Arrival<span>01:55 · June 19, 2026</span></div>
+        <div class="info-row">From<span>Milas–Bodrum Airport (BJV) — Terminal D</span></div>
+        <div class="info-row">To<span>Sabiha Gökçen Int'l (SAW) — Istanbul</span></div>
+        <div class="info-row">Airline<span>AJet</span></div>
+        <div class="info-row">Flight No.<span>VF3099</span></div>
+        <div class="info-row">Class<span>Economy</span></div>
+        <div class="info-row">Ref<span>4A0KQD</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTANBUL LONG WAIT -->
+  <div class="block">
+    <div class="block-icon icon-long">🕐</div>
+    <div class="card card-long">
+      <div class="card-tag tag-long">Long Layover · Sabiha Gökçen Airport (SAW)</div>
+      <div class="route">Waiting in Istanbul</div>
+      <div class="wait-detail">
+        <div class="big-time">20h 30min</div>
+        <div class="wt-label">Arrive 01:55 · Depart 22:25 · June 19, 2026</div>
+        <div class="wt-hint">
+          This is a very long overnight wait — almost a full day. You may want to consider leaving the airport to rest. SAW is about 35–45 min from the city centre. Note: you will need a Turkish visa or e-Visa if you plan to exit the terminal.
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip info">💡 Consider hotel near SAW</span>
+        <span class="chip info">🚌 City centre ~40 min away</span>
+        <span class="chip warn">Check e-Visa if leaving airport</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLIGHT 3 -->
+  <div class="block">
+    <div class="block-icon icon-fly">✈</div>
+    <div class="card card-fly">
+      <div class="card-tag tag-fly">Flight 3 of 3</div>
+      <div class="route">Istanbul <span class="arr">→</span> Damascus</div>
+      <div class="info-grid">
+        <div class="info-row">Departure<span>22:25 · June 19, 2026</span></div>
+        <div class="info-row">Arrival<span>~00:40 · June 20, 2026</span></div>
+        <div class="info-row">From<span>Sabiha Gökçen Int'l (SAW) — Istanbul</span></div>
+        <div class="info-row">To<span>Damascus International Airport (DAM)</span></div>
+        <div class="info-row">Airline<span>FlyСham (Fly Sham)</span></div>
+        <div class="info-row">Flight No.<span>XH489A</span></div>
+        <div class="info-row">Class<span>Economy Class</span></div>
+        <div class="info-row">Check-in closes<span>19:25 · June 19 (3hrs before)</span></div>
+        <div class="info-row">PNR<span>GM2XD0</span></div>
+        <div class="info-row">Duration<span>~2h 15min</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip warn">Check-in closes 19:25</span>
+        <span class="chip ok">Complimentary meal on board</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINATION -->
+  <div class="block">
+    <div class="block-icon icon-dest">★</div>
+    <div class="card card-dest">
+      <div class="card-tag tag-dest">Final Destination</div>
+      <div class="route">Damascus, Syria 🇸🇾</div>
+      <div class="info-grid">
+        <div class="info-row">Arrives<span>~00:40 · June 20, 2026</span></div>
+        <div class="info-row">Airport<span>Damascus Int'l (DAM)</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PASSENGERS -->
+<div class="section">
+  <div class="section-title">Passengers · 5 Travellers</div>
+  <div class="pax-grid">
+    <div class="pax-chip">
+      <div class="pax-name">Samia Alkawarit</div>
+      <div class="pax-meta">Adult · Ref: 36HBT5</div>
+    </div>
+    <div class="pax-chip">
+      <div class="pax-name">Fatima Kawarit</div>
+      <div class="pax-meta">Adult · Ref: 36HBT8</div>
+    </div>
+    <div class="pax-chip">
+      <div class="pax-name">Sham Kawarit</div>
+      <div class="pax-meta">Adult · Ref: 36HBVC</div>
+    </div>
+    <div class="pax-chip">
+      <div class="pax-name">Shahad Kawarit</div>
+      <div class="pax-meta">Adult · Ref: 36HBT5</div>
+    </div>
+    <div class="pax-chip">
+      <div class="pax-name">Yahia Abdulsalam</div>
+      <div class="pax-meta">Child (DOB 2018-11-16) · Ref: 36HBT5 / 4A0KQD</div>
+    </div>
+  </div>
+</div>
+
+<!-- BAGGAGE -->
+<div class="section">
+  <div class="section-title">Baggage Allowance</div>
+  <div class="bag-card">
+    <div class="bag-row">
+      <div class="bag-label">Personal item (all passengers)</div>
+      <div class="bag-val">1 piece · max 40×30×20cm · under seat only</div>
+    </div>
+    <div class="bag-row">
+      <div class="bag-label">Free checked baggage (SAW→DAM)</div>
+      <div class="bag-val">30kg Economy · max 32kg/piece · 160cm total dims</div>
+    </div>
+    <div class="bag-row">
+      <div class="bag-label">Hand baggage (SAW→DAM)</div>
+      <div class="bag-val">7kg · max 55×40×20cm</div>
+    </div>
+    <div class="bag-row">
+      <div class="bag-label">Infant free baggage</div>
+      <div class="bag-val">10kg</div>
+    </div>
+    <div class="bag-row">
+      <div class="bag-label">Excess baggage on FlyСham</div>
+      <div class="bag-val">Extra cost per kg · paid at departing airport</div>
+    </div>
+    <div class="bag-row">
+      <div class="bag-label">⚠ Bodrum transfer</div>
+      <div class="bag-val">Bags NOT checked through — must collect & re-check at Terminal D</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERTS -->
+<div class="section">
+  <div class="section-title">Important Reminders</div>
+  <div class="alerts">
+    <div class="alert red">
+      <span class="ai">🔴</span>
+      <span><strong>Yahia's ticket partially issued</strong> — Confirm with Trip.com before travelling today. Booking ref 4A0KQD may need attention.</span>
+    </div>
+    <div class="alert amber">
+      <span class="ai">⚠️</span>
+      <span><strong>Bodrum baggage transfer</strong> — Bags are NOT checked through. Arrive at Terminal I, collect all luggage, walk to Terminal D and re-check before AJet VF3099. You have 2h 30min.</span>
+    </div>
+    <div class="alert amber">
+      <span class="ai">⚠️</span>
+      <span><strong>Istanbul check-in closes 19:25 on June 19</strong> — Despite the long wait, make sure you are at SAW and checked in for XH489A by 19:25.</span>
+    </div>
+    <div class="alert blue">
+      <span class="ai">💡</span>
+      <span><strong>20h 30min Istanbul layover</strong> — Arriving 01:55, departing 22:25. Consider booking a nearby airport hotel to rest. If you leave the airport, ensure all family members have a valid Turkish e-Visa.</span>
+    </div>
+    <div class="alert blue">
+      <span class="ai">ℹ️</span>
+      <span><strong>Arrive at Glasgow Airport by 12:35</strong> — Check-in closes 3 hours before the 15:35 Jet2 departure. Arrive with plenty of time for a family of 5.</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
